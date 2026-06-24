@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Tickets - Help Desk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="main-header">
+            <h1>Historial de Tickets</h1>
+            <p>Lista de incidentes registrados en el sistema.</p>
+        </header>
+
+        <div class="tabla-responsiva">
+            <table class="tabla-tickets">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Incidente</th>
+                        <th>Categoría</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#1001</td>
+                        <td><strong>Fallo de conexión WiFi</strong></td>
+                        <td>Redes</td>
+                        <td><span class="etiqueta alta">🔴 Alta</span></td>
+                        <td><span class="estado progreso">En Progreso</span></td>
+                    </tr>
+                    <tr>
+                        <td>#1002</td>
+                        <td><strong>Impresora atascada</strong></td>
+                        <td>Hardware</td>
+                        <td><span class="etiqueta baja">🟢 Baja</span></td>
+                        <td><span class="estado resuelto">Resuelto</span></td>
+                    </tr>
+                    <tr>
+                        <td>#1003</td>
+                        <td><strong>Error al iniciar Outlook</strong></td>
+                        <td>Software</td>
+                        <td><span class="etiqueta media">🟡 Media</span></td>
+                        <td><span class="estado abierto">Abierto</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

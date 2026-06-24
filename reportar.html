@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar Incidente - Help Desk</title>
+    <!-- Vinculamos el mismo archivo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="main-header">
+            <h1>Reportar Nuevo Incidente</h1>
+            <p>Por favor, completa los detalles del problema técnico.</p>
+        </header>
+
+        <!-- Formulario usando CSS Grid -->
+        <form class="formulario-grid">
+            
+            <!-- Este campo ocupará todo el ancho -->
+            <div class="grupo-formulario col-completa">
+                <label for="titulo">Título del incidente</label>
+                <input type="text" id="titulo" placeholder="Ej. El internet no funciona en el piso 3" required>
+            </div>
+
+            <!-- Estos dos se pondrán uno al lado del otro en PC -->
+            <div class="grupo-formulario">
+                <label for="categoria">Categoría</label>
+                <select id="categoria" required>
+                    <option value="">Seleccione una opción...</option>
+                    <option value="redes">Redes y Conectividad</option>
+                    <option value="hardware">Hardware (PCs, Impresoras)</option>
+                    <option value="software">Software y Aplicaciones</option>
+                </select>
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="prioridad">Prioridad</label>
+                <select id="prioridad" required>
+                    <option value="baja">🟢 Baja</option>
+                    <option value="media">🟡 Media</option>
+                    <option value="alta">🔴 Alta</option>
+                </select>
+            </div>
+
+            <div class="grupo-formulario col-completa">
+                <label for="descripcion">Descripción detallada</label>
+                <textarea id="descripcion" rows="5" placeholder="Describe el problema paso a paso..." required></textarea>
+            </div>
+
+            <div class="grupo-formulario col-completa">
+                <button type="submit" class="btn-principal">Enviar Reporte</button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>

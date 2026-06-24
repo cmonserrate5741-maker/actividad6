@@ -1,0 +1,171 @@
+/* ==========================================================================
+   1. ESTILOS GENERALES (UI Kit Base)
+   ========================================================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.main-header {
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+}
+
+/* ==========================================================================
+   2. MAQUETACIÓN FLUIDA (Flexbox Layout)
+   ========================================================================== */
+.layout-flexible {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las tarjetas bajen si la pantalla se achica */
+    gap: 20px;       /* Separación uniforme entre tarjetas */
+}
+
+.elemento-tarjeta {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    flex: 1 1 calc(33.333% - 20px); /* 3 columnas perfectas en PC */
+    min-width: 280px;               /* No deja que se deformen en pantallas pequeñas */
+    transition: transform 0.2s;
+}
+
+.elemento-tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.elemento-tarjeta .numero {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* Colores de estados del UI Kit */
+.tarjeta-critica { border-left: 5px solid #dc3545; }
+.tarjeta-critica .numero { color: #dc3545; }
+
+.tarjeta-progreso { border-left: 5px solid #ffc107; }
+.tarjeta-progreso .numero { color: #ffc107; }
+
+.tarjeta-resuelta { border-left: 5px solid #28a745; }
+.tarjeta-resuelta .numero { color: #28a745; }
+
+/* ==========================================================================
+   3. MEDIA QUERIES (Diseño Responsivo)
+   ========================================================================== */
+
+/* 📱 TABLETS (Pantallas medianas) */
+@media (max-width: 992px) {
+    .elemento-tarjeta {
+        flex: 1 1 calc(50% - 20px); /* Cambia automáticamente a 2 columnas */
+    }
+}
+
+/* 📱 CELULARES (Pantallas pequeñas) */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .layout-flexible {
+        flex-direction: column; /* Apila las tarjetas verticalmente en una sola columna */
+    }
+
+    .elemento-tarjeta {
+        flex: 1 1 100%; /* Cada tarjeta ocupa todo el ancho disponible del celular */
+    }
+    
+}
+/* ==========================================================================
+   6. TABLA DE TICKETS (Estilos base para PC)
+   ========================================================================== */
+.tabla-responsiva {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.tabla-tickets {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-tickets th, 
+.tabla-tickets td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.tabla-tickets th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Estilos de badges/etiquetas del UI Kit */
+.etiqueta, .estado {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.estado.progreso { background: #fff3cd; color: #856404; }
+.estado.resuelto { background: #d4edda; color: #155724; }
+.estado.abierto { background: #cce5ff; color: #004085; }
+
+/* ==========================================================================
+   7. MEDIA QUERIES PARA LA TABLA (Magia Móvil)
+   ========================================================================== */
+
+/* 📱 CELULARES: Transformamos la tabla rígida en bloques flexibles individuales */
+@media (max-width: 768px) {
+    /* Escondemos el encabezado de la tabla porque no cabe en pantallas verticales */
+    .tabla-tickets thead {
+        display: none;
+    }
+
+    /* Cada fila se convierte en una "tarjeta" independiente */
+    .tabla-tickets tr {
+        display: block;
+        background: white;
+        margin-bottom: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 10px;
+    }
+
+    /* Cada celda se comporta como bloque y muestra su información alineada */
+    .tabla-tickets td {
+        display: block;
+        text-align: right;
+        padding: 10px 15px;
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    /* Ponemos una línea divisoria al final de cada tarjeta interna */
+    .tabla-tickets td:last-child {
+        border-bottom: none;
+    }
+
+    /* Agregamos etiquetas falsas antes del contenido usando CSS para saber qué campo es */
+    .tabla-tickets td::before {
+        content: attr(data-label); /* Esto se puede automatizar, pero para responsivo directo: */
+        float: left;
+        font-weight: bold;
+        color: #777;
+    }
+}
